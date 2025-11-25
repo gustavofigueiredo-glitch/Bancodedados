@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comparativo Essencial: SQL vs. NoSQL</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&family=Poppins:wght@100;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <link rel="stylesheet" href="../Style/relacional.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-brand">SQL | NoSQL</a>
+            <ul class="nav-menu">
+                <li><a href="#introducao" class="nav-link">Introdução</a></li>
+                <li><a href="#relacional" class="nav-link">MySQL e SQL</a></li>
+                <li><a href="#nosql" class="nav-link">Relacional e Não Relacional</a></li>
+                <li><a href="#comparativo" class="nav-link">Update, Consultas, Exclusão</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Relacional (SQL) vs. Não Relacional (NoSQL)</h1>
+            <p class="subtitle">O guia essencial para entender as duas arquiteturas fundamentais de bancos de dados modernos.</p>
+            <a href="#comparativo" class="btn-primary">Ver o Comparativo Direto</a>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <section id="introducao">
+            <h2><span class="icon-heading"></span>Introdução: Os Dois Modelos Fundamentais</h2>
+            
+            <div class="feature-box">
+                <p>No desenvolvimento de software, a escolha do **modelo de dados** é crucial. Bancos de dados são categorizados principalmente em dois tipos que definem como os dados são estruturados, acessados e escalados:</p>
+                <ul>
+                    <li>**Bancos de Dados Relacionais (SQL):** Focados em integridade, consistência e relações bem definidas.</li>
+                    <li>**Bancos de Dados Não Relacionais (NoSQL):** Focados em escalabilidade horizontal, flexibilidade e alto desempenho em grandes volumes de dados.</li>
+                </ul>
+            </div>
+            
+            <div class="image-gallery">
+                <div class="image-item">
+                    <img src="https://via.placeholder.com/500x300?text=Entidade+Relacional" alt="Diagrama de Relacionamento de Entidade SQL">
+                    <p>Relacional: Estrutura rígida de tabelas e chaves. 
+
+[Image of SQL table structure]
+</p>
+                </div>
+                <div class="image-item">
+                    <img src="https://via.placeholder.com/500x300?text=JSON+Documento+Flexivel" alt="Exemplo de Documento JSON NoSQL">
+                    <p>Não Relacional: Estrutura flexível, como documentos JSON.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="relacional">
+            <h2><span class="icon-heading"></span>O Modelo Relacional (SQL)</h2>
+            
+            <div class="bd-types-layout">
+                <div class="type-relacional">
+                    <h3><span class="icon-sql icon-type"></span>Estrutura e Foco</h3>
+                    <p>Baseado em álgebra relacional, organiza os dados em **tabelas** interconectadas. É a escolha padrão para sistemas que exigem alta **confiabilidade** e **consistência** imediata (ACID).</p>
+                    <p><strong>Exemplos:</strong> MySQL, PostgreSQL, Oracle, SQL Server.</p>
+                    
+                    <h4>Vantagens <span class="icon-pros"></span></h4>
+                    <ul class="list-pros">
+                        <li><span class="icon-pros"></span> **Garantia ACID:** Crucial para transações financeiras e estoque.</li>
+                        <li><span class="icon-pros"></span> **Consultas Complexas:** Linguagem SQL otimizada para *joins* e relatórios.</li>
+                    </ul>
+
+                    <h4>Desvantagens <span class="icon-cons"></span></h4>
+                    <ul class="list-cons">
+                        <li><span class="icon-cons"></span> **Escalabilidade Vertical:** Aumentar o poder de um único servidor é caro e tem limite.</li>
+                        <li><span class="icon-cons"></span> **Esquema Rígido:** Alterações na estrutura (schema) são custosas.</li>
+                    </ul>
+                </div>
+
+                <div class="type-relacional">
+                    <h3><span class="icon-card"></span>O Conceito ACID</h3>
+                    <p>O pilar da consistência relacional. Significa:</p>
+                    <ul>
+                        <li>**A**tomicidade: Tudo ou nada na transação.</li>
+                        <li>**C**onsistência: Garante que a transação mova o BD de um estado válido para outro.</li>
+                        <li>**I**solamento: Transações simultâneas não interferem umas nas outras.</li>
+                        <li>**D**urabilidade: Uma vez confirmada, a transação permanece salva.</li>
+                    </ul>
+                    <span class="tag">ACID: Alta Integridade</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="nosql">
+            <h2><span class="icon-heading"></span>O Modelo Não Relacional (NoSQL)</h2>
+            
+            <div class="bd-types-layout">
+                <div class="type-nosql">
+                    <h3><span class="icon-nosql icon-type"></span>Estrutura e Foco</h3>
+                    <p>Termo guarda-chuva para diversos modelos (Documento, Chave-Valor, Grafo, etc.). Projetado para **alta disponibilidade**, **flexibilidade de esquema** e **escalabilidade horizontal** (distribuição em vários servidores).</p>
+                    <p><strong>Exemplos:</strong> MongoDB (Documento), Redis (Chave-Valor), Cassandra (Coluna Larga).</p>
+
+                    <h4>Vantagens <span class="icon-pros"></span></h4>
+                    <ul class="list-pros">
+                        <li><span class="icon-pros"></span> **Escalabilidade Horizontal:** Adicionar capacidade é fácil e barato.</li>
+                        <li><span class="icon-pros"></span> **Estrutura Flexível:** Ideal para desenvolvimento ágil e dados não uniformes.</li>
+                    </ul>
+
+                    <h4>Desvantagens <span class="icon-cons"></span></h4>
+                    <ul class="list-cons">
+                        <li><span class="icon-cons"></span> **Consistência Eventual:** Pode haver um pequeno atraso na propagação dos dados entre os servidores.</li>
+                        <li><span class="icon-cons"></span> **Consultas com Relações:** Gerenciar relações complexas (joins) é mais desafiador.</li>
+                    </ul>
+                </div>
+                
+                <div class="type-nosql">
+                    <h3><span class="icon-card"></span>O Conceito BASE</h3>
+                    <p>Muitos BDs NoSQL operam sob o modelo BASE, que prioriza a disponibilidade em detrimento da consistência imediata, sendo mais adequado para web e Big Data:</p>
+                    <ul>
+                        <li>**B**asically **A**vailable (Basicamente Disponível)</li>
+                        <li>**S**oft state (Estado Flexível/Mutável)</li>
+                        <li>**E**ventual consistency (Consistência Eventual)</li>
+                    </ul>
+                    <span class="tag">BASE: Alta Disponibilidade</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="comparativo">
+            <h2><span class="icon-heading"></span>Diferenças Chave: SQL vs. NoSQL</h2>
+            
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Característica</th>
+                        <th>Relacional (SQL)</th>
+                        <th>Não Relacional (NoSQL)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>**Estrutura**</td>
+                        <td>Tabelas, Esquema Fixo e Rígido</td>
+                        <td>Documento, Chave-Valor, Grafo, Esquema Dinâmico</td>
+                    </tr>
+                    <tr>
+                        <td>**Consistência**</td>
+                        <td>ACID (Alta Integridade Imediata)</td>
+                        <td>BASE (Consistência Eventual)</td>
+                    </tr>
+                    <tr>
+                        <td>**Escalabilidade**</td>
+                        <td>Vertical (Hardware mais potente)</td>
+                        <td>Horizontal (Adicionar mais máquinas)</td>
+                    </tr>
+                    <tr>
+                        <td>**Linguagem**</td>
+                        <td>SQL (Structured Query Language)</td>
+                        <td>Linguagens específicas (MQL, Cypher, etc.)</td>
+                    </tr>
+                    <tr>
+                        <td>**Melhor Uso**</td>
+                        <td>Transações Financeiras, Sistemas de Contabilidade</td>
+                        <td>Catálogos de Produtos, CMS, Big Data, IoT</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <p style="text-align: center; margin-top: 30px; font-size: 1.2em;">A escolha depende do requisito da sua aplicação: **Integridade e Relações (SQL)** ou **Flexibilidade e Escala (NoSQL)**.</p>
+        </section>
+
+    </main>
+
+    <script>
+        // JavaScript para o efeito de "Reveal" (mostrar as seções ao rolar)
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('section');
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1 
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
